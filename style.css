@@ -1,0 +1,315 @@
+:root {
+    /* Colors */
+    --bg-color: #0d0d0d;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent-gold: #b8860b;
+    --accent-red: #800020;
+    --accent-red-bright: #a8002a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --nav-bg: rgba(13, 13, 13, 0.95);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing */
+    --spacing-container: 1200px;
+    --spacing-section: 4rem;
+
+    /* Refinement Colors */
+    --color-aurum: #d4af37;
+    --color-cuprum: #b87333;
+    --color-ferrum: #a8a9ad;
+    --color-mercurius: #a78bfa;
+    --color-stannum: #cd3131;
+}
+
+/* Refinement Classes */
+.refinement-aurum {
+    --primary-color: var(--color-aurum);
+}
+
+.refinement-cuprum {
+    --primary-color: var(--color-cuprum);
+}
+
+.refinement-ferrum {
+    --primary-color: var(--color-ferrum);
+}
+
+.refinement-mercurius {
+    --primary-color: var(--color-mercurius);
+}
+
+.refinement-stannum {
+    --primary-color: var(--color-stannum);
+}
+
+.refinement-aurum h2,
+.refinement-aurum h3,
+.refinement-aurum .power-name,
+.refinement-aurum .power-dots {
+    color: var(--color-aurum) !important;
+    border-color: var(--color-aurum);
+}
+
+.refinement-cuprum h2,
+.refinement-cuprum h3,
+.refinement-cuprum .power-name,
+.refinement-cuprum .power-dots {
+    color: var(--color-cuprum) !important;
+    border-color: var(--color-cuprum);
+}
+
+.refinement-ferrum h2,
+.refinement-ferrum h3,
+.refinement-ferrum .power-name,
+.refinement-ferrum .power-dots {
+    color: var(--color-ferrum) !important;
+    border-color: var(--color-ferrum);
+}
+
+.refinement-mercurius h2,
+.refinement-mercurius h3,
+.refinement-mercurius .power-name,
+.refinement-mercurius .power-dots {
+    color: var(--color-mercurius) !important;
+    border-color: var(--color-mercurius);
+}
+
+.refinement-stannum h2,
+.refinement-stannum h3,
+.refinement-stannum .power-name,
+.refinement-stannum .power-dots {
+    color: var(--color-stannum) !important;
+    border-color: var(--color-stannum);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--accent-gold);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin-top: 1.5rem;
+}
+
+a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+}
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+/* Utilities */
+.container {
+    max-width: var(--spacing-container);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section {
+    padding: var(--spacing-section) 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    padding: 1rem 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-gold);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(184, 134, 11, 0.1) 0%, transparent 70%);
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--accent-gold);
+    color: #000;
+    box-shadow: 0 0 15px var(--accent-gold);
+}
+
+/* Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: var(--accent-gold);
+}
+
+.card h3 {
+    color: var(--accent-gold);
+    margin-top: 0;
+}
+
+/* Footer */
+footer {
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid var(--card-border);
+    margin-top: 4rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        /* Mobile menu logic to be added */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--nav-bg);
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promethean Character Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .wizard-step {
+            display: none;
+        }
+
+        .wizard-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        .control-group h3 {
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-btn {
+            background: var(--card-border);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .stat-btn:hover {
+            background: var(--accent-gold);
+            color: black;
+        }
+
+        .stat-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            width: 20px;
+            text-align: center;
+        }
+
+        .points-tracker {
+            position: sticky;
+            top: 80px;
+            background: var(--nav-bg);
+            padding: 1rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 4px;
+            z-index: 100;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .tracker-item {
+            text-align: center;
+        }
+
+        .tracker-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+
+        .tracker-value.error {
+            color: var(--accent-red);
+        }
+
+        .summary-sheet {
+            background: white;
+            color: black;
+            padding: 2rem;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .summary-sheet h2 {
+            color: black;
+            border-bottom: 2px solid black;
+        }
+
+        .sheet-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sheet-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">PROMETHEAN CC</a>
+            <ul class="nav-links">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="#" onclick="resetCreator()">リセット</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container section" style="padding-top: 8rem;">
+
+        <header class="text-center mb-2">
+            <h1>キャラクター作成</h1>
+            <p>ステップバイステップでプロメシアンを作成します。</p>
+        </header>
+
+        <div id="app">
+            <!-- Navigation Progress -->
+            <div class="mb-2 text-center">
+                <span id="step-indicator">Step 1/7</span>
+            </div>
+
+            <!-- Wizard Steps -->
+            <form id="char-form" onsubmit="return false;">
+
+                <!-- Step 1: Concept & Lineage -->
+                <div class="wizard-step active" id="step-1">
+                    <h2>Step 1: コンセプト & リネージ</h2>
+                    <div class="control-group">
+                        <label class="block mb-1">キャラクター名</label>
+                        <input type="text" id="char-name" class="w-100 p-1"
+                            style="width: 100%; padding: 0.5rem; background: #333; border: 1px solid #555; color: white;">
+                    </div>
+
+                    <div class="control-group">
+                        <h3>リネージ (Lineage)</h3>
+                        <div class="grid" id="lineage-container"
+                            style="margin-top: 1rem; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                            <!-- Lineages inserted by JS -->
+                        </div>
+                        <input type="hidden" id="selected-lineage">
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="nextStep(2)">次へ (リファインメント) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Refinement -->
+                <div class="wizard-step" id="step-2">
+                    <h2>Step 2: リファインメント (Refinement)</h2>
+                    <div class="control-group">
+                        <h3>リファインメント (Refinement)</h3>
+                        <div class="grid" id="refinement-container"
+                            style="margin-top: 1rem; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                            <!-- Refinements inserted by JS -->
+                        </div>
+                        <input type="hidden" id="selected-refinement">
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="prevStep(1)">&larr; 戻る</button>
+                        <button class="btn" onclick="nextStep(3)">次へ (能力値) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Attributes -->
+                <div class="wizard-step" id="step-3">
+                    <h2>Step 3: 能力値 (Attributes)</h2>
+                    <div class="points-tracker">
+                        <div class="tracker-item">
+                            <div>精神 (Mental)</div>
+                            <div class="tracker-value" id="mental-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>身体 (Physical)</div>
+                            <div class="tracker-value" id="physical-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>社会 (Social)</div>
+                            <div class="tracker-value" id="social-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>優先順位</div>
+                            <div style="font-size: 0.8rem;">5 / 4 / 3 (初期値1を除く)</div>
+                        </div>
+                    </div>
+
+                    <div class="grid" style="gap: 1rem;">
+                        <div class="control-group" id="attr-mental">
+                            <h3>精神</h3>
+                        </div>
+                        <div class="control-group" id="attr-physical">
+                            <h3>身体</h3>
+                        </div>
+                        <div class="control-group" id="attr-social">
+                            <h3>社会</h3>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="prevStep(2)">&larr; 戻る</button>
+                        <button class="btn" onclick="nextStep(4)">次へ (技能) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Skills -->
+                <div class="wizard-step" id="step-4">
+                    <h2>Step 4: 技能 (Skills)</h2>
+                    <div class="points-tracker">
+                        <div class="tracker-item">
+                            <div>精神 (Mental)</div>
+                            <div class="tracker-value" id="skill-mental-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>身体 (Physical)</div>
+                            <div class="tracker-value" id="skill-physical-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>社会 (Social)</div>
+                            <div class="tracker-value" id="skill-social-points">0 / 0</div>
+                        </div>
+                        <div class="tracker-item">
+                            <div>優先順位</div>
+                            <div style="font-size: 0.8rem;">11 / 7 / 4</div>
+                        </div>
+                    </div>
+
+                    <div class="grid" style="gap: 1rem;">
+                        <div class="control-group" id="skill-mental">
+                            <h3>精神</h3>
+                        </div>
+                        <div class="control-group" id="skill-physical">
+                            <h3>身体</h3>
+                        </div>
+                        <div class="control-group" id="skill-social">
+                            <h3>社会</h3>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="prevStep(3)">&larr; 戻る</button>
+                        <button class="btn" onclick="nextStep(5)">次へ (メリット) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Merits -->
+                <div class="wizard-step" id="step-5">
+                    <h2>Step 5: メリット (Merits) - 7点</h2>
+                    <div class="points-tracker">
+                        <div class="tracker-item">
+                            <div>使用ポイント</div>
+                            <div class="tracker-value" id="merit-points">0 / 7</div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <p>※以下から選択してください。</p>
+                        <div id="merit-list"></div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="prevStep(4)">&larr; 戻る</button>
+                        <button class="btn" onclick="nextStep(6)">次へ (テンプレート) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 6: Template (Transmutations) -->
+                <div class="wizard-step" id="step-6">
+                    <h2>Step 6: テンプレート詳細 (Template) - 3点</h2>
+                    <p class="mb-2">トランスミューテーション（錬金術）を選択してください。初期は3ドット分を割り振ります。</p>
+
+                    <div class="points-tracker">
+                        <div class="tracker-item">
+                            <div>使用ポイント</div>
+                            <div class="tracker-value" id="transmutation-points">0 / 3</div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div id="transmutation-list">
+                            <!-- JS Generated -->
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn" onclick="prevStep(5)">&larr; 戻る</button>
+                        <button class="btn" onclick="nextStep(7)">次へ (確認) &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 7: Review & Export -->
+                <div class="wizard-step" id="step-7">
+                    <h2>Step 7: 確認 (Review)</h2>
+                    <p>自動計算された派生能力値を含むキャラクターシートです。</p>
+
+                    <div id="character-sheet" class="summary-sheet">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <button class="btn" onclick="prevStep(6)">&larr; 戻る</button>
+                        <button class="btn" onclick="window.print()">印刷 / PDF保存</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="creator.js"></script>
+</body>
+
+</html>

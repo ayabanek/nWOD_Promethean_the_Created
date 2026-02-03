@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promethean: The Created - トランスミューテーション</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .transmutation-category {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .transmutation-category h2 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .affinity-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .power-card {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .power-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .power-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .power-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .power-dots {
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        .power-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        .stat-item strong {
+            color: var(--text-light);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Accordion Styles */
+        .transmutation-category {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .transmutation-category:hover {
+            border-color: var(--primary-color);
+        }
+
+        .transmutation-category h2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* margin-bottom is handled by original CSS or utility classes */
+        }
+
+        .transmutation-category h2::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .transmutation-category.active h2::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        .transmutation-category .category-content {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .transmutation-category.active .category-content {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">PROMETHEAN</a>
+            <ul class="nav-links">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="world.html">世界観</a></li>
+                <li><a href="lineages.html">リネージ</a></li>
+                <li><a href="refinements.html">リファインメント</a></li>
+                <li><a href="character_creation.html">キャラクター作成</a></li>
+            </ul>
+    </nav>
+
+    <header class="section text-center" style="padding-top: 8rem; padding-bottom: 2rem;">
+        <div class="container">
+            <h1>トランスミューテーション (Transmutations)</h1>
+            <p>死した肉体を変成させ、魂への道を切り開く錬金術の秘儀。</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="text-block mb-4">
+                <p>トランスミューテーションはプロメシアンが自らの肉体とアゾットを変成させることで発揮する超自然的な力です。これらは「大いなる業」への道標であり、彼らが人間へと近づくための通過儀礼でもあります。</p>
+                <p>各トランスミューテーションは特定のリファインメント（精錬の道）と「親和性
+                    (Affinity)」を持ちます。自らのリファインメントに属する親和性のあるトランスミューテーションは、より少ない経験点で習得することができます。</p>
+                <ul>
+                    <li><strong>親和性あり:</strong> ドット数 x 5 経験点</li>
+                    <li><strong>親和性なし:</strong> ドット数 x 7 経験点</li>
+                </ul>
+            </div>
+
+            <!-- Alchemicus -->
+            <div class="transmutation-category refinement-mercurius" id="alchemicus">
+                <h2>アルケミクス (Alchemicus)</h2>
+                <span class="affinity-tag">親和性: メルクリウス (Mercurius)</span>
+                <p class="mb-2">物質の性質を探求し、変化させる錬金術の基礎。</p>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">匠の道具を鍛える (Forging the Master's Tools)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                        <div class="stat-item"><strong>効果</strong>物体の道具ボーナス+1 (1シーン)</div>
+                    </div>
+                    <p>道具として使用できる物体に触れることで、1シーンの間、その物体の道具ボーナスを+1する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">鑑定 (Identification)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 工芸</div>
+                        <div class="stat-item"><strong>アクション</strong>延長 (1-5成功)</div>
+                    </div>
+                    <p>物体の構成物質を特定する。成功数に応じて詳細な情報が得られる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">劣化 (Degradation)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1-3パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>生き物ではない物体に触れて、その耐久力 (Durability) を下げる。消費したパイロス1点につき耐久力を1下げる（最低0まで）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">強化 (Fortification)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1-3パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>生き物ではない物体に触れて、その耐久力を上げる。消費したパイロス1点につき耐久力を1上げる（最大6まで）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">溶解 (Dissolve)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>全身の毛穴から溶解剤を滲み出させる。1シーンの間、触れたもの（または触れてきたもの）に毎ターン1点の致死ダメージを与える。物体の場合、累積ダメージが耐久力を超えるとダメージを受ける。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">変成 (Transformation)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>サイズ1につき1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 科学</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>比較的単純な物質でできた物体を、別の比較的単純な物質に変える（例：ゴムのタイヤをガラスに、真鍮の錠前を金に）。リソース価値がプロメシアンのアゾットより高い物質には変えられない。持続時間は1シーン。
+                    </p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">改変 (Alteration)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>サイズ1につき1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 工芸</div>
+                        <div class="stat-item"><strong>アクション</strong>延長 (1-15成功)</div>
+                    </div>
+                    <p>パイロスを注入して物体を柔らかい粘土のように変形させる。「変成」トランスミューテーションを持っていれば、1パイロス追加することで物質を変えながら形を変えることもできる。持続時間は1シーン。
+                    </p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">永続する変化 (Persistent Change)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス or 1アゾット</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>自分のアルケミクス・トランスミューテーションの効果を24時間に延長する（1パイロス）。あるいは、1アゾットのドットを消費して恒久的なものにする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">肉を石へ (Flesh to Stone)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 工芸 - 頑健</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>触れた相手の肉体を鉛や石などの物質に変え、動けなくする。成功数1につき1ターン、完全に動けなくなる。ダメージは与えないが、その間対象は自身の「頑健」または3（高い方）に等しい耐久力を得る。
+                    </p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">生命の火花 (Spark of Life)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + オカルト</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>死後24時間以内の死体に触れて一時的にアニメートし、疑似プロメシアンを作る。それは命令に従うが知性はなく、プロメシアンと同じ身体能力値とスキルを持つ。持続時間は1シーン。</p>
+                </div>
+            </div>
+
+            <!-- Corporeum -->
+            <div class="transmutation-category refinement-ferrum" id="corporeum">
+                <h2>コルポレウム (Corporeum)</h2>
+                <span class="affinity-tag">親和性: フェルム (Ferrum)</span>
+                <p class="mb-2">身体機能を制御・変化させ、生存能力を高める。</p>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">自律神経制御 (Autonomic Control)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>自分の自律神経系を制御する。呼吸停止（死んだふり）、痛覚遮断、極端な温度への耐性、不眠不休の活動などが可能になる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">快足 (Swift Feet)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>そのターンの間、即時アクションを行いながら、自分の速度の2倍まで移動できる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">再生 (Regeneration)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1-2パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>ターンに1回、1パイロスでバッシング2点か致死1点を回復、または2パイロスでアグラベイテッド1点を回復する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">驚異的な器用さ (Uncanny Dexterity)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>「器用さ」ロールで「9アゲイン」を得る。失敗時は1パイロスでリロール可能。経験点で「器用さ」を5ドット以上に上げられる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">アスリートの優雅さ (Athletic Grace)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>1シーンの間、「器用さ」に+1ドット。他のコルポレウム効果とは累積しない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">活力回復 (Rejuvenation)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1-2パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                        <div class="stat-item"><strong>前提</strong>再生(●●), パイロスの共有(●●)</div>
+                    </div>
+                    <p>触れた他のクリーチャーを治癒する。「再生」と同じレート（1パイロスで2B/1L、2パイロスで1A）。プロメシアン以外に使用すると対象は不穏を受ける。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">蛇の一撃 (Serpent Strike)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>イニシアチブ・ロールを即座にリロールし、高い方を採用できる。また、同値の場合は自動的に勝利する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">硬化ボディ (Hard Body)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 医学</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>1シーンの間、皮膚を硬化させる。成功数1につき1点のアーマーを得る（最大で「頑健」の値まで）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">希有なる優雅さ (Rarefied Grace)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                        <div class="stat-item"><strong>前提</strong>アスリートの優雅さ(●●●)</div>
+                    </div>
+                    <p>1シーンの間、「器用さ」に+2ドット。他と累積しない。</p>
+                </div>
+            </div>
+
+            <!-- Deception -->
+            <div class="transmutation-category refinement-aurum" id="deception">
+                <h2>ディセプション (Deception)</h2>
+                <span class="affinity-tag">親和性: アウルム (Aurum)</span>
+                <p class="mb-2">他者の目を欺き、社会に溶け込むための擬態。</p>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">カメレオンの皮膚 (Chameleon Skin)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>冷静 + 隠密</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>シーンの間、背景に溶け込む。ほぼ全裸なら視覚的な隠密ロールに+3ダイス。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">人の色 (Color of Man)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + サブターフュージ</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>肌、髪、目の色を人間としてあり得る任意の色に変える。容姿の特徴自体は変わらない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">インコグニート (Incognito)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>人混みに溶け込む。シーンの間、群衆からプロメシアンを見つける試みに-2のペナルティ。不穏は発生するが、人々はそれを彼と結びつけない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">痕跡消去 (Leave No Trace)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 隠密</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>1シーンの間、物理的証拠（足跡、指紋、DNA）を残さない。物理的な追跡は自動失敗する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">替え玉 (Body Double)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>体型を変える。サイズを±1するか、物理能力値を1つ増減させるような体格の変化（例：筋肉質にして筋力を見かけ上増やすなど）を行う。持続は1シーン。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">仮面 (Mask)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + サブターフュージ</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>顔の構造、肌の質感、髪の長さを変えて変装する。「人の色」を持っていれば色も、「替え玉」を持っていれば体格も同時に変えられる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ディープ・カバー (Deep Cover)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>他のディセプション・トランスミューテーション（人の色、替え玉、痕跡消去、仮面）が終了しようとするとき、1パイロス支払うことで効果を24時間延長できる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">硝子体液 (Vitreous Humour)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>全裸になる必要がある。1シーンの間、身体を透明にする。完全な不可視ではないが、隠れる場所がないところでも「隠密」アクションが可能になる。</p>
+                </div>
+            </div>
+
+            <!-- Disquietism -->
+            <div class="transmutation-category refinement-stannum" id="disquietism">
+                <h2>ディスクワイエティズム (Disquietism)</h2>
+                <span class="affinity-tag">親和性: スタヌム (Stannum)</span>
+                <p class="mb-2">不穏（Disquiet）そのものを操作し、他者の感情や環境を操る危険な術。</p>
+                <!-- 略記: 多数のため代表的なものを記載。実際にはすべてのデータを網羅することが望ましいが、スペースの都合上主要なものを抜粋 -->
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">アレンビック (Alembic)</span>
+                        <span class="power-dots">● 〜 ●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>特殊</strong>5段階の連続購入</div>
+                    </div>
+                    <p>不穏に対する抵抗力を高めると同時に、不穏を操作する5つの個別のパワー（スケープゴート、狂犬の怒り、イアーゴーの囁き、名状しがたき恐怖、不穏の形成）を順に習得する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">スケープゴート (Scapegoat)</span>
+                        <span class="power-dots">● (アレンビック 1)</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + 決意 + サブターフュージ vs 冷静 + アゾット</div>
+                    </div>
+                    <p>自分の不穏の発生源を近くの他者に転嫁する。成功すると、周囲の人々はそのターゲットから不穏が発せられていると感じる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">不穏の鎮静 (Soothe Disquiet)</span>
+                        <span class="power-dots">●, ●●●, ●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>シーンの間、不穏に対抗する定命の者の「決意 + 冷静」ロールにボーナスを与える。また、既に不穏を受けている者の段階進行を止める。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">狂犬の怒り (Rabid Rage)</span>
+                        <span class="power-dots">●● (アレンビック 2)</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>操作 + 冷静 + 動物使い vs 動物の決意</div>
+                    </div>
+                    <p>動物を激怒させ、特定のターゲットを攻撃させる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">張り詰めた空気 (Tension in the Air)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>威厳 + 説得 vs ターゲットの冷静</div>
+                    </div>
+                    <p>周囲の人間を不安にし、パラノイアにさせる。成功数が「冷静」を上回った相手に対し、威圧や不安を利用する社会的ロールにボーナスを得る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">イアーゴーの囁き (Iago’s Whisper)</span>
+                        <span class="power-dots">●●● (アレンビック 3)</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + 決意 + 威圧 vs 決意 + アゾット</div>
+                    </div>
+                    <p>ターゲットに特定の個人への激しい殺意を植え付ける。ターゲットは1時間以内に到達できる相手を殺そうとする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">プロジェニターの呪い (Progenitor’s Curse)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス以上</div>
+                        <div class="stat-item"><strong>プール</strong>威厳 + 機転 + オカルト - ターゲットの冷静</div>
+                    </div>
+                    <p>他のプロメシアンのアゾットを刺激し、不穏を撒き散らしやすくする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">名状しがたき恐怖 (Nameless Dread)</span>
+                        <span class="power-dots">●●●● (アレンビック 4)</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + 威圧 - 冷静</div>
+                    </div>
+                    <p>ターゲットに圧倒的な恐怖を与え、その場に釘付けにするかパニックにさせる。成功数分だけ全ロールにペナルティ。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">安全な滞在 (Safe Sojourn)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>不穏の鎮静(●)</div>
+                    </div>
+                    <p>荒野（ウェイストランド）化の進行を遅らせる。24時間の猶予を得る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">不穏の形成 (Shape Disquiet)</span>
+                        <span class="power-dots">●●●●● (アレンビック 5)</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>2パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>威厳 + 冷静 + オカルト vs 冷静 + アゾット</div>
+                    </div>
+                    <p>他のプロメシアンの「リネージ」を一時的に変更したかのように、不穏の効果やディスフィギュアメントを別のリネージのものに変える。対象は即座に苦悩（トーメント）ロールを行わなければならない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">不穏の抑制 (Quell Disquiet)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1または2パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 社交</div>
+                        <div class="stat-item"><strong>前提</strong>不穏の鎮静(●)</div>
+                    </div>
+                    <p>シーンの間、自分の不穏を完全に抑制する。ただし、少人数の定命の者の前でしか機能しない（「威厳」か「操作」の人数まで。2パイロスで倍）。</p>
+                </div>
+            </div>
+
+            <!-- Electrification -->
+            <div class="transmutation-category refinement-stannum" id="electrification">
+                <h2>エレクトリフィケーション (Electrification)</h2>
+                <span class="affinity-tag">親和性: スタヌム (Stannum)</span>
+                <p class="mb-2">生命の源である「火」の現代的側面、電気を操る。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">火花の感知 (Feel the Spark)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + 科学</div>
+                    </div>
+                    <p>200ヤード以内の電気源（感電する強さ）を感知する。または特定の物体に電気が通っているか調べる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">通電 (Jolt)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし/1-2パイロス</div>
+                    </div>
+                    <p>触れた電気機器を自分のエネルギーで動かす。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">絶縁 (Insulator)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 頑健 (抵抗は決意)</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>触れた対象を電気から保護する。成功数1につき1点の電気に対するアーマーを得る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">電撃 (Shock)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 頑健</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>触れている相手に電気ショックを与える（バッシングダメージ）。成功数=ダメージ。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">放電 (Arc)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>電撃(●●)</div>
+                    </div>
+                    <p>遠距離（器用さ x 20ヤード）へ電撃を放つ。ほとんどのアーマーを無視する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">発電 (Generator)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1または2パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>通電(●)</div>
+                    </div>
+                    <p>「通電」と同じだが、触れずに視界内（200ヤード以内）の機器を動かせる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ブラックアウト (Blackout)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                    </div>
+                    <p>半径1ヤード（アゾットのドットが増えるごとに倍）以内の電子機器をEMPで破壊する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">制御 (Regulator)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>発電(●●●)</div>
+                    </div>
+                    <p>遠距離の電子機器のON/OFFや動作を制御する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">神聖なる雷 (Divine Lightning)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 頑健</div>
+                        <div class="stat-item"><strong>前提</strong>放電(●●●)</div>
+                    </div>
+                    <p>「電撃」や「放電」の強化版。Arc版は成功数が致死ダメージになる。Shock版は範囲攻撃（半径1ヤード〜）。追加パイロスでダメージ種別を格上げ可能。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">雷撃療法 (Lightning Therapy)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1+パイロス</div>
+                    </div>
+                    <p>他のプロメシアンに触れて回復させる。1パイロスにつき、1A/1Lまたは2Bを回復。</p>
+                </div>
+            </div>
+
+            <!-- Mesmerism -->
+            <div class="transmutation-category refinement-aurum" id="mesmerism">
+                <h2>メスメリズム (Mesmerism)</h2>
+                <span class="affinity-tag">親和性: アウルム (Aurum)</span>
+                <p class="mb-2">他者の精神に干渉し、認識や行動を操作する。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">凝視 (Fixed Stare)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>威厳 + 決意 + 威圧 vs 決意 + アゾット</div>
+                        <div class="stat-item"><strong>アクション</strong>対抗</div>
+                    </div>
+                    <p>視線を合わせている間、相手を麻痺させ動けなくする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">逃走本能 (Flight Instinct)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>操作 + 機転 + 動物使い vs 動物の冷静</div>
+                    </div>
+                    <p>動物に恐怖を植え付け、指定した対象から逃げ出させる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">火を運ぶ者 (Firebringer)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>アゾット + 説得 vs 知性</div>
+                    </div>
+                    <p>周囲の人々に畏敬の念を抱かせる。成功すれば、説得や社交ロールにボーナスを得る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">暗示 (Suggestion)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>操作 + 知性 + 説得</div>
+                    </div>
+                    <p>耳元で囁いて命令を下す。相手はその命令を聞いたことを忘れるが、実行するように強制される。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">先祖返りの本能 (Atavistic Instincts)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + 機転 + サブターフュージ vs 冷静 + アゾット</div>
+                        <div class="stat-item"><strong>前提</strong>逃走本能(●)</div>
+                    </div>
+                    <p>人間や超自然的存在に「逃走」か「激怒（攻撃）」の本能的反応を引き起こす。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">酒中真あり (In Vino Veritas)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>プール</strong>操作 + 知性 + サブターフュージ vs 冷静 + アゾット</div>
+                        <div class="stat-item"><strong>アクション</strong>対抗・延長</div>
+                    </div>
+                    <p>相手を泥酔状態のような被暗示状態にし、質問に答えさせる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ロゴス (Logos)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 社交</div>
+                    </div>
+                    <p>シーンの間、あらゆる言語を理解し、話すことができる（万国共通語の理解）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">レテの水 (Waters of Lethe)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>操作 + 知性 + サブターフュージ vs 冷静 + アゾット</div>
+                        <div class="stat-item"><strong>前提</strong>凝視(●)</div>
+                    </div>
+                    <p>特定の人、場所、物、出来事に関する記憶を消去または改変する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">空想の友人 (Imaginal Friend)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 操作</div>
+                    </div>
+                    <p>物体に自分の一部の意識を投影し、一時的な疑似生命（人格）を与える。スパイや話し相手になる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ピグマリオンの愛撫 (Pygmalion’s Caress)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>2パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 威厳 + サブターフュージ vs 冷静 + アゾット</div>
+                        <div class="stat-item"><strong>前提</strong>レテの水(●●●●)</div>
+                    </div>
+                    <p>ターゲットに偽の人格と記憶を植え付け、別人のように信じ込ませる。</p>
+                </div>
+            </div>
+
+            <!-- Metamorphosis -->
+            <div class="transmutation-category refinement-cuprum" id="metamorphosis">
+                <h2>メタモルフォシス (Metamorphosis)</h2>
+                <span class="affinity-tag">親和性: クプルム (Cuprum)</span>
+                <p class="mb-2">肉体を劇的に変形させ、武器や別の生物の姿を得る。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">メデューサの仮面 (Mask of Medusa)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>頑健 + 威圧</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>恐ろしい形相に変化する。成功数分、「威圧」や恐怖を与える社会的ロールにボーナスを得るが、その他の社会的ロールには同等のペナルティを受ける。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">天性の武器 (Natural Weaponry)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>爪や牙を生やす。これらは致死ダメージを与え、攻撃ロールに+1のボーナスを与える。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">テテュスの祝福 (Blessing of Tethys)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>肺を変化させ、水中呼吸を可能にする。この間空気呼吸はできない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">予備臓器 (Redundant Organ)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>身体の一部を変形させ、予備の臓器（心臓、肺など）や部位（目、耳など）を作る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">プロクルステスの肉体 (Procrustean Shape)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>決意 + 医学</div>
+                    </div>
+                    <p>手足を伸ばしたり（長い腕、長い脚）、身体を柔らかくして隙間を抜けたり（軟体）、衝撃を吸収（ゴムの体）したりする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">バーゲストの変身 (Shape of the Barghest)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                        <div class="stat-item"><strong>前提</strong>天性の武器(●)</div>
+                    </div>
+                    <p>巨大な犬のような姿（バーゲスト）に変身する。防御は失われるが、身体能力が向上する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">プロテウスの装い (Guise of Proteus)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 機転</div>
+                        <div class="stat-item"><strong>前提</strong>プロクルステスの肉体(●●●)</div>
+                    </div>
+                    <p>自分のサイズ±2以内の無生物（単純な構造のもの）に変身する。質量は変わらない。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ホムンクルス (Homunculus)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス + サイズ分</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 医学 (またはオカルト)</div>
+                    </div>
+                    <p>腹部から自分の一部を分離させ、ホムンクルスを作る。スパイや使い魔として機能する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">キマイラ (Chimera)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 頑健</div>
+                        <div class="stat-item"><strong>前提</strong>プロクルステスの肉体(●●●)</div>
+                    </div>
+                    <p>触れたことのある動物や生物の「完全なコピー」に変身する（能力値や特殊能力はコピーしない、見た目と質感のみ）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">難攻不落の要塞 (Unassailable Fortress)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 頑健</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>皮膚を極度に硬化させる。成功数1につき1アーマーを得る。外見は明らかに変化する。</p>
+                </div>
+            </div>
+
+            <!-- Sensorium -->
+            <div class="transmutation-category refinement-cuprum" id="sensorium">
+                <h2>センソリウム (Sensorium)</h2>
+                <span class="affinity-tag">親和性: クプルム (Cuprum)</span>
+                <p class="mb-2">五感を超感覚的な領域まで研ぎ澄ます。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">猟犬の鼻 (Bloodhound’s Nose)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + サバイバル</div>
+                    </div>
+                    <p>嗅覚による追跡（延長アクション）が可能になる。不意打ちに対する反応ロールに+2ダイス。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">利き酒 (Discriminating Tongue)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + サバイバル</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>舐めた物質の成分を特定する。毒の感知などが可能。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">鋭敏な耳 (Sensitive Ears)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>超音波や低周波を聞き取る。聴覚判定+2ダイス。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">翻訳家の目 (Translator’s Eye)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 学術</div>
+                        <div class="stat-item"><strong>アクション</strong>延長 (1-15成功)</div>
+                    </div>
+                    <p>書かれたシンボルの意味を理解する。言語そのものではなく「意味」を解読する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">オーラ視 (Aura Sight)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>知性 + 冷静 + 共感</div>
+                    </div>
+                    <p>対象の感情や超自然的状態を色として見る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">暗視 (Nightsight)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>完全な暗闇でも白黒で見える。強い光には弱くなる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">霊視 (Ephemeral Gaze)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>オーラ視(●●)</div>
+                    </div>
+                    <p>「黄昏 (Twilight)」にある霊的な存在や物体を見る。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">熱感知 (Firesight)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>赤外線視覚。熱源を見る。暗闇でも熱があるものは見える。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">全方位視界 (Circle of Eyes)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + アゾット</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>360度の視界を得る。背後からの攻撃にも防御適用可。防御+1。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">感覚鋭敏化 (Rarefied Senses)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>全知覚ロールが「常套手段 (Rote Action)」となり、失敗ダイスをリロールできる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">透視 (Clairvoyant Senses)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 捜査</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>対象の一部（髪、爪など）を持っていれば、遠距離から対象の感覚を共有できる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">透過視 (Piercing Sight)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>20ヤード以内の物体を透かして見る（X線視覚）。鉛以外なら中身や壁の裏を見ることができる。</p>
+                </div>
+            </div>
+
+            <!-- Vitality -->
+            <div class="transmutation-category refinement-ferrum" id="vitality">
+                <h2>ヴァイタリティ (Vitality)</h2>
+                <span class="affinity-tag">親和性: フェルム (Ferrum)</span>
+                <p class="mb-2">純粋な筋力と物理的な破壊力を強化する。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">タロスの拳 (Fist of Talos)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>次のターン、物体への攻撃で「頑健」分の耐久力を無視する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">怪力 (Might)</span>
+                        <span class="power-dots">● 〜 ●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>シーンの間、「筋力」にレベル分のボーナスを得る（最大+5）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">アトラスの肩 (Shoulders of Atlas)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>「持ち上げる」際の筋力を2倍として扱う。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">破城槌 (Battering Ram)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>タロスの拳(●)</div>
+                    </div>
+                    <p>全身で体当たりする。「タロスの拳」と同様だが、防御ペナルティなしで即座に攻撃可。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">殴打 (Bludgeon)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>生きている相手への攻撃時、ダメージを与えれば相手をスタンさせる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">跳躍 (Vault)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                    </div>
+                    <p>助走付きジャンプの際、筋力を2倍、飛距離を3倍にする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">タイタンの投擲 (Titan’s Throw)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>前提</strong>アトラスの肩(●)</div>
+                    </div>
+                    <p>「アトラスの肩」で持ち上げた重い物体を投擲可能にする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">轟音の拍手 (Thunderclap Blow)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 筋力</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>手を打ち鳴らし衝撃波を生む。ガラスを割る、聴覚を奪う、転倒させる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ヒュペリオンの飛翔 (Hyperion’s Flight)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>跳躍(●●)</div>
+                    </div>
+                    <p>垂直跳び・立ち幅跳びの距離単位をフィートからヤードにする（3倍）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">暴れ牛 (Rampage)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>破城槌(●●)</div>
+                    </div>
+                    <p>物体への攻撃時、「頑健 x 2」の耐久力を無視する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">タルタロスの門を叩く (Striking the Gates of Tartarus)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>筋力 + 運動</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>地面を叩いて局所的な地震を起こす。アゾット・ヤード内の全員に転倒判定を行わせる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">窓外投擲 (Defenestrating Blow)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的 (防御放棄)</div>
+                        <div class="stat-item"><strong>前提</strong>怪力(●●)</div>
+                    </div>
+                    <p>攻撃命中時、相手にノックダウン判定を行わせる。失敗するとダメージ1点につき1ヤード吹き飛ばす。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">タイタンの活力 (Titanic Vigor)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>アトラスの肩(●)</div>
+                    </div>
+                    <p>「持ち上げる」際の筋力を3倍にする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">サイクロプスの怒り (Cyclopean Rage)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>2パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>タルタロスの門を叩く(●●●)</div>
+                    </div>
+                    <p>「タルタロスの門」の強化版。範囲が「アゾット x 20」ヤード。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">麻痺の一撃 (Stupefying Blow)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>窓外投擲(●●●)</div>
+                    </div>
+                    <p>素手攻撃でダメージを与えると、相手に気絶判定（「頑健+運動」）を行わせる。成功しても1ターンスタン。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">粉砕撃 (Pulverizing Blow)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>前提</strong>怪力(●●●), 麻痺の一撃(●●●●)</div>
+                    </div>
+                    <p>「怪力」使用中の素手攻撃で、任意で致死ダメージを与えられるようになる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">神々の武器 (Weapon of the Gods)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>反射的</div>
+                        <div class="stat-item"><strong>前提</strong>タイタンの活力(●●●)</div>
+                    </div>
+                    <p>「タイタンの活力」で持ち上げた物体を投擲可能にする。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">ヘカトンケイルの激怒 (The Wrath of the Hecatonchire)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>3パイロス</div>
+                        <div class="stat-item"><strong>前提</strong>サイクロプスの怒り(●●●●)</div>
+                    </div>
+                    <p>「サイクロプスの怒り」のさらに強化版。範囲「アゾット x 100」ヤード。転倒判定に-3ペナルティ。</p>
+                </div>
+            </div>
+
+            <!-- Vulcanus -->
+            <div class="transmutation-category refinement-mercurius" id="vulcanus">
+                <h2>ウルカヌス (Vulcanus)</h2>
+                <span class="affinity-tag">親和性: メルクリウス (Mercurius)</span>
+                <p class="mb-2">内なる聖なる火（パイロス）を直接操作する。</p>
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">焼印 (Firebrand)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>指先で物体や生物に触れ、印を刻む。印をつけた対象は特定のトランスミューテーションの遠隔対象にできる。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">フラックス感知 (Sense Flux)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 機転</div>
+                    </div>
+                    <p>フラックス（歪み）の存在や、パンドラン、フラックスの使用を感知する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">パイロス感知 (Sense Pyros)</span>
+                        <span class="power-dots">●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>機転 + アゾット</div>
+                    </div>
+                    <p>パイロスやアゾットの源、使用を感知する。他のプロメシアンを見つけるのにも使える。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">電気ショック充填 (Electroshock Recharge)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                    </div>
+                    <p>感電することでダメージを回復する（代わりにパイロスを回復）。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">パイロスの共有 (Share Pyros)</span>
+                        <span class="power-dots">●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス/点</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>触れた他のプロメシアンに自分のパイロスを与える。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">火に触れたものの操作 (Animate Firetouched)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                        <div class="stat-item"><strong>前提</strong>焼印(●)</div>
+                    </div>
+                    <p>「焼印」をつけた物体（サイズはアゾット以下）をテレキネシスで操作する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">炎の掌握 (Fire Grasp)</span>
+                        <span class="power-dots">●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>手を炎で包む。触れると2点の致死ダメージ（プロメシアンにはアグラベイテッド）を与える。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">意志の坩堝 (Crucible of the Will)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>2パイロス</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>2パイロスを1意志力ポイントに変換する。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">パイロス奪取 (Steal Pyros)</span>
+                        <span class="power-dots">●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>筋力 + 威厳 + 格闘 vs 決意 + アゾット</div>
+                        <div class="stat-item"><strong>アクション</strong>対抗（反射的）</div>
+                    </div>
+                    <p>触れたプロメシアンから、成功数分のパイロスを奪う。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">パイロス吸引 (Drain Pyros)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>1パイロス</div>
+                        <div class="stat-item"><strong>プール</strong>器用さ + 威厳 + 格闘 vs 決意 + アゾット</div>
+                        <div class="stat-item"><strong>前提</strong>パイロス奪取(●●●●)</div>
+                    </div>
+                    <p>「パイロス奪取」と同じだが、20ヤードの距離から実行可能。</p>
+                </div>
+
+                <div class="power-card">
+                    <div class="power-header">
+                        <span class="power-name">フロギストン昇華 (Sublimate Phlogiston)</span>
+                        <span class="power-dots">●●●●●</span>
+                    </div>
+                    <div class="power-stats">
+                        <div class="stat-item"><strong>コスト</strong>なし</div>
+                        <div class="stat-item"><strong>プール</strong>アゾット + 頑健</div>
+                        <div class="stat-item"><strong>アクション</strong>即時</div>
+                    </div>
+                    <p>火によるダメージを受けた際、成功数分の火炎ダメージを無効化し、その分をパイロスとして吸収する。</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Promethean Translation Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const categories = document.querySelectorAll('.transmutation-category');
+
+            categories.forEach(category => {
+                // Create a content wrapper to hold the power cards
+                const contentWrapper = document.createElement('div');
+                contentWrapper.className = 'category-content';
+
+                // Move only power cards into the wrapper
+                const children = Array.from(category.childNodes);
+                children.forEach(child => {
+                    if (child.classList && child.classList.contains('power-card')) {
+                        contentWrapper.appendChild(child);
+                    }
+                });
+
+                category.appendChild(contentWrapper);
+
+                // Add click event to H2
+                category.querySelector('h2').addEventListener('click', (e) => {
+                    category.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

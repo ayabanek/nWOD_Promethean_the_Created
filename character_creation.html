@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promethean: The Created - キャラクター作成</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .step-number {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--card-border);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .step-content {
+            border-left: 1px solid var(--accent-gold);
+            padding-left: 2rem;
+            margin-bottom: 4rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">PROMETHEAN</a>
+            <ul class="nav-links">
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="world.html">世界観</a></li>
+                <li><a href="lineages.html">リネージ</a></li>
+                <li><a href="refinements.html">リファインメント</a></li>
+                <li><a href="character_creation.html" class="active">キャラクター作成</a></li>
+            </ul>
+    </nav>
+
+    <header class="section text-center" style="padding-top: 8rem; padding-bottom: 2rem;">
+        <div class="container">
+            <h1>キャラクター作成 (Character Creation)</h1>
+            <p>怪物として生まれ、人間になるための巡礼の旅。</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h2>コンセプトの選択</h2>
+                    <p>どのようなプロメシアンになりたいか？</p>
+                    <ul>
+                        <li><strong>リネージ (Lineage):</strong> あなたの親（デミウルゴス）と、あなたの元素的な性質を選びます。<a href="lineages.html">詳細
+                                &rarr;</a></li>
+                        <li><strong>リファインメント (Refinement):</strong> あなたが現在実践している錬金術の哲学とアプローチを選びます。<a
+                                href="refinements.html">詳細 &rarr;</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h2>能力値 (Attributes)</h2>
+                    <p>優先度を決定し、ドットを割り振ります。</p>
+                    <ul>
+                        <li><strong>第一次 (Primary):</strong> 5 ドット</li>
+                        <li><strong>第二次 (Secondary):</strong> 4 ドット</li>
+                        <li><strong>第三次 (Tertiary):</strong> 3 ドット</li>
+                    </ul>
+                    <p class="text-muted">※すべての能力値は1ドットから始まります。5番目のドットを購入するには2ポイントが必要です。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h2>技能 (Skills)</h2>
+                    <p>優先度を決定し、ドットを割り振ります。</p>
+                    <ul>
+                        <li><strong>第一次 (Primary):</strong> 11 ドット</li>
+                        <li><strong>第二次 (Secondary):</strong> 7 ドット</li>
+                        <li><strong>第三次 (Tertiary):</strong> 4 ドット</li>
+                    </ul>
+                    <p class="text-muted">※5番目のドットを購入するには2ポイントが必要です。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h2>専門技能 (Skill Specialties)</h2>
+                    <p>3つの専門技能（Specialties）を選択します。</p>
+                    <p>特定の技能の使用において、特定の状況下でボーナスダイス(+1)を得ることができます。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h2>テンプレートの適用</h2>
+                    <p>プロメシアンとしての特徴を記録します。</p>
+                    <ul>
+                        <li><strong>恩恵 (Bestowment):</strong> リネージによる特殊能力を1つ得ます。</li>
+                        <li><strong>トランスミューテーション (Transmutations):</strong> 3ドットを割り振ります。<a href="transmutations.html">詳細
+                                &rarr;</a></li>
+                        <li><strong>不穏 (Disquiet):</strong> あなたの存在が周囲に与える悪影響。</li>
+                        <li><strong>元素の利益:</strong> リネージに関連する元素からの恩恵（例：フランケンシュタインは電気で回復）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h2>メリット (Merits)</h2>
+                    <p>7ドット分のメリットを購入します。以下はプロメシアン固有のメリットの例です。</p>
+                    <ul class="mb-3">
+                        <li><strong>エルピス (Elpis) (● 〜 ●●●●●):</strong> 「希望」の力。巡礼に関する洞察や、逆境を乗り越えるためのボーナスを得る。</li>
+                        <li><strong>隠れ家 (Lair) (● 〜 ●●●; 特殊):</strong> プロメシアンの隠れ家。広さ (Size) と セキュリティ (Security) を持つ。
+                        </li>
+                        <li><strong>名声 (Repute) (● 〜 ●●●):</strong> プロメシアン社会における知名度。他の「被造物」からの反応にボーナス。</li>
+                        <li><strong>残留記憶 (Residual Memory) (● 〜 ●●●●●):</strong> 肉体の元の持ち主の記憶や技能の断片にアクセスする。一時的に技能ブーストを得る。
+                        </li>
+                        <li><strong>不快なオーラ (Unpalatable Aura) (●●):</strong> パンドランにとってあなたの味を不快なものにし、捕食対象になりにくくする。</li>
+                    </ul>
+                    <p class="text-muted">※特定の社会的メリット（名声、地位、リテイナーなど）は、不穏 (Disquiet) の影響により制限されるか、取得できません。</p>
+                    <p class="text-muted">※5番目のドットを購入するには2ポイントが必要です。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <h2>派生能力値 (Advantages)</h2>
+                    <p>以下の値を計算、または初期値を記録します。</p>
+                    <ul>
+                        <li><strong>意志力 (Willpower):</strong> 決意 (Resolve) + 冷静 (Composure)</li>
+                        <li><strong>人間性 (Humanity):</strong> 7 (開始時)</li>
+                        <li><strong>アゾット (Azoth):</strong> 1 (開始時)</li>
+                        <li><strong>サイズ (Size):</strong> 5 (標準)</li>
+                        <li><strong>ヘルス (Health):</strong> 体力 (Stamina) + サイズ (Size)</li>
+                        <li><strong>イニシアチブ (Initiative):</strong> 敏捷 (Dexterity) + 冷静 (Composure)</li>
+                        <li><strong>防御 (Defense):</strong> 敏捷 (Dexterity) と 機転 (Wits) の低い方</li>
+                        <li><strong>速度 (Speed):</strong> 筋力 (Strength) + 敏捷 (Dexterity) + 5</li>
+                        <li><strong>パイロス (Pyros):</strong> 初期値は最大値まで所持 (アゾット1なら10)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 4rem;">
+                <p>キャラクターシートに書き込み、巡礼を始めましょう。</p>
+                <a href="index.html" class="btn">トップへ戻る</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Promethean Translation Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
